@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "抖音内容助手",
+  "version": "1.0.0",
+  "description": "一键批量设置抖音视频为私密状态的浏览器插件",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "notifications",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://creator.douyin.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "抖音内容助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://creator.douyin.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

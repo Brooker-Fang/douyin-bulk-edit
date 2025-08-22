@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抖音内容助手</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="icons/icon32.png" alt="抖音内容助手" class="logo">
+            <h1>抖音内容助手</h1>
+        </div>
+        
+        <div class="status" id="status">
+            <div class="status-indicator" id="statusIndicator"></div>
+            <span id="statusText">检测页面中...</span>
+        </div>
+        
+        <div class="main-content" id="mainContent">
+            <div class="warning-box">
+                <p>⚠️ 此操作将把所有视频设为"仅自己可见"</p>
+                <p>请确保您在正确的页面操作</p>
+            </div>
+            
+            <button class="primary-btn" id="startBtn" disabled>
+                一键设为私密
+            </button>
+            
+            <div class="progress-section" id="progressSection" style="display: none;">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">准备中...</div>
+                <button class="stop-btn" id="stopBtn">停止任务</button>
+            </div>
+            
+            <div class="settings-section">
+                <div class="settings-toggle" id="settingsToggle">
+                    <span>⚙️ 设置</span>
+                </div>
+                <div class="settings-content" id="settingsContent" style="display: none;">
+                    <div class="setting-item">
+                        <label>执行速度：</label>
+                        <select id="speedSelect">
+                            <option value="slow">慢速 (5秒间隔)</option>
+                            <option value="medium" selected>中速 (3秒间隔)</option>
+                            <option value="fast">快速 (1秒间隔)</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label>批量数量：</label>
+                        <select id="batchSizeSelect">
+                            <option value="5">5条视频</option>
+                            <option value="10" selected>10条视频</option>
+                            <option value="20">20条视频</option>
+                            <option value="50">50条视频</option>
+                            <option value="all">全部视频</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <button class="secondary-btn" id="testBtn" style="width: 100%; margin-top: 10px;">
+                            🔍 测试元素查找
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="wrong-page" id="wrongPage" style="display: none;">
+            <div class="error-icon">❌</div>
+            <p>请先前往抖音创作者中心的内容管理页面</p>
+            <button class="secondary-btn" id="goToPageBtn">前往页面</button>
+        </div>
+        
+        <div class="result-section" id="resultSection" style="display: none;">
+            <div class="result-icon" id="resultIcon">✅</div>
+            <div class="result-text" id="resultText"></div>
+            <button class="secondary-btn" id="resetBtn">重新开始</button>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>
